@@ -38,7 +38,6 @@ function App() {
       return;
     }
 
-    // Evitar repetir el sorteo desde esta pantalla.
     if (completados.includes(nombre)) {
       setMensaje(
         "Este participante ya realizó su sorteo. No puede cambiar su asignación."
@@ -118,9 +117,6 @@ function App() {
           {participantes.map((persona) => (
             <option key={persona} value={persona}>
               {persona}
-              {completados.includes(persona)
-                ? " (Ya participó)"
-                : ""}
             </option>
           ))}
         </select>
@@ -131,8 +127,6 @@ function App() {
         >
           {cargando
             ? "Preparando tu sorpresa..."
-            : completados.includes(nombre)
-            ? "✓ SORTEO REALIZADO"
             : "🎁 REALIZAR SORTEO"}
         </button>
 
