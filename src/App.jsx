@@ -38,9 +38,16 @@ function App() {
       return;
     }
 
+    // Evitar repetir el sorteo desde esta pantalla.
+    if (completados.includes(nombre)) {
+      setMensaje(
+        "Este participante ya realizó su sorteo. No puede cambiar su asignación."
+      );
+      return;
+    }
+
     setCargando(true);
     setMensaje("");
-    setResultado("");
 
     try {
       const datos = await enviarSorteo(nombre);
@@ -62,6 +69,9 @@ function App() {
       setCargando(false);
     }
   }
+
+  const sorteoBloqueado =
+    cargando || !nombre || completados.includes(nombre);
 
   return (
     <main className="pagina">
@@ -94,6 +104,7 @@ function App() {
         <select
           id="participante"
           value={nombre}
+          disabled={cargando}
           onChange={(e) => {
             setNombre(e.target.value);
             setResultado("");
@@ -116,10 +127,12 @@ function App() {
 
         <button
           onClick={realizarSorteo}
-          disabled={cargando || !nombre || restantes === 0}
+          disabled={sorteoBloqueado}
         >
           {cargando
             ? "Preparando tu sorpresa..."
+            : completados.includes(nombre)
+            ? "✓ SORTEO REALIZADO"
             : "🎁 REALIZAR SORTEO"}
         </button>
 
@@ -145,28 +158,6 @@ function App() {
             <strong>{restantes}</strong>
             <span>Faltan</span>
           </div>
-        </div>
-
-        <div className="lista">
-          <h3>🎄 Estado del sorteo</h3>
-
-          {participantes.map((persona) => (
-            <div className="participante" key={persona}>
-              <span>{persona}</span>
-
-              <span
-                className={
-                  completados.includes(persona)
-                    ? "estado listo"
-                    : "estado pendiente"
-                }
-              >
-                {completados.includes(persona)
-                  ? "✓ Participó"
-                  : "Pendiente"}
-              </span>
-            </div>
-          ))}
         </div>
 
         <footer>
